@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Onboarding comercial Energy Moov</title>
+<meta name="claude:search" content="Onboarding comercial da FX Hub Creative para o Energy Moov. A cliente percorre o caminho de quem vai chamar o studio, em seis paradas, e responde tocando em opções sobre base atual, site de autoatendimento, WhatsApp, primeira aula, lançamento e retenção. Tem uma conta de lugares livres por semana e envia tudo pelo WhatsApp. Página escura com laranja, tipo diagnóstico ou raio-x de vendas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Oxanium:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: mesma estética do formulário de onboarding da FX. Fundo quase preto, coluna central estreita, cartões escuros, laranja como único acento. Tema único por escolha. */
+:root{--laranja:#E94E1B;--fundo:#0A0A0A;--cartao:#141414;--borda:#1c1c1c;--borda2:#222;--texto:#e8e8e8;--mudo:#888;--branco:#fff;--tinta:rgba(233,78,27,.09);
+--display:"Oxanium","Qurova Demo","Trebuchet MS",sans-serif;--corpo:"Manrope","Segoe UI",system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--fundo);color:var(--texto);font:400 16px/1.6 var(--corpo)}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.2;color:var(--branco)}
+p{margin:0}
+.w{max-width:640px;margin:0 auto;padding:0 20px}
+:focus-visible{outline:2px solid var(--laranja);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.topo{text-align:center;padding:0 0 44px}
+.topo .marca{font:700 12px/1 var(--display);letter-spacing:.2em;color:var(--branco);padding:22px 0;border-bottom:1px solid var(--borda);margin:0 calc(50% - 50vw) 52px}
+.topo .marca span{color:var(--laranja)}
+.topo h1{font-size:clamp(26px,5.4vw,32px);font-weight:700;margin:0 0 16px}
+.topo h1 em{font-style:normal;color:var(--laranja)}
+.topo p{max-width:52ch;margin:0 auto;color:var(--mudo);font-size:15.5px}
+.topo ul{list-style:none;padding:0;margin:26px 0 0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.topo li{border:1px solid var(--borda2);border-radius:6px;padding:6px 12px;font-size:13px;color:var(--mudo)}
+</style>
+<header class="topo">
+  <div class="w">
+    <div class="marca">FX HUB <span>CREATIVE</span></div>
+    <h1>Onboarding <em>Comercial</em></h1>
+    <p>Este formulário trata da estrutura comercial do Energy Moov, do primeiro contato até a renovação do plano. Responda no seu ritmo. Suas respostas ficam salvas neste aparelho e você pode revisar tudo antes de enviar.</p>
+    <ul>
+      <li>Cerca de 10 minutos</li>
+      <li>A maioria das respostas é de marcar</li>
+      <li>Estimativas são bem-vindas</li>
+    </ul>
+  </div>
+</header>
+
+<style>
+.trilho{position:sticky;top:0;z-index:5;background:var(--fundo);border-top:1px solid var(--borda);border-bottom:1px solid var(--borda)}
+.trilho .w{display:flex;align-items:center;gap:12px;padding-top:10px;padding-bottom:10px;position:relative}
+.trilho .logo{display:none}
+.trilho nav{display:flex;gap:6px;overflow-x:auto;flex:1;min-width:0;scrollbar-width:none;-webkit-overflow-scrolling:touch;mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+.trilho nav::-webkit-scrollbar{display:none}
+.trilho a{flex:none;text-decoration:none;color:var(--mudo);font:500 13px/1 var(--corpo);padding:10px 11px;border-radius:6px;border:1px solid var(--borda2);white-space:nowrap}
+.trilho a:hover{color:var(--branco)}
+.trilho a b{font-family:var(--display);font-weight:600;color:var(--laranja);margin-right:6px}
+.trilho a.ok{border-color:#3a2a22;color:var(--texto)}
+.trilho a.ok::after{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--laranja);margin-left:8px;vertical-align:middle}
+.trilho a.at{background:var(--tinta);border-color:var(--laranja);color:var(--branco)}
+.trilho .conta{flex:none;font:600 12px/1 var(--display);letter-spacing:.08em;font-variant-numeric:tabular-nums;color:var(--mudo)}
+.trilho .barra{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:transparent}
+.trilho .barra i{display:block;height:100%;width:0;background:var(--laranja);transition:width .25s}
+.acao{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;align-items:center;gap:12px;padding:10px 16px;background:rgba(10,10,10,.94);backdrop-filter:blur(8px);border-top:1px solid var(--borda)}
+.acao span{flex:1;font-size:13px;color:var(--mudo);font-variant-numeric:tabular-nums}
+.acao button{min-height:46px;padding:0 20px;border-radius:8px;border:0;background:var(--laranja);color:#0A0A0A;font:700 14px/1 var(--display);letter-spacing:.04em;cursor:pointer}
+.acao button:hover{background:#ff5f2a}
+body{padding-bottom:68px}
+.q.foco{animation:foco 1.2s ease-out}
+@keyframes foco{from{box-shadow:-14px 0 0 -11px var(--laranja)}to{box-shadow:-14px 0 0 -11px transparent}}
+@media (max-width:420px){.w{padding:0 16px}.topo li{font-size:12.5px}}
+@media (min-width:1040px){
+  body{padding-bottom:0}
+  .w{margin-left:calc(50% - 470px + 290px);margin-right:0;max-width:650px}
+  .trilho{position:fixed;left:calc(50% - 470px);top:0;bottom:0;width:250px;border:0;border-right:1px solid var(--borda);overflow-y:auto}
+  .trilho .w{margin:0;max-width:none;padding:28px 24px 28px 0;flex-direction:column;align-items:stretch;gap:22px;min-height:100%}
+  .trilho .logo{display:block;font:700 12px/1 var(--display);letter-spacing:.2em;color:var(--branco)}
+  .trilho .logo span{color:var(--laranja)}
+  .trilho nav{flex:none;flex-direction:column;overflow:visible;mask-image:none;gap:4px}
+  .trilho a{white-space:normal;border-color:transparent;padding:11px 12px;font-size:14px;display:flex;align-items:center}
+  .trilho a.ok{border-color:transparent}
+  .trilho a.ok::after{margin-left:auto}
+  .trilho a b{min-width:22px}
+  .trilho .prog{order:3}
+  .trilho .conta{font-size:12px;margin-bottom:10px}
+  .trilho .barra{position:static;background:var(--borda2);border-radius:2px;overflow:hidden;height:3px}
+  .acao{position:static;order:4;padding:0;border:0;background:none;backdrop-filter:none}
+  .acao span{display:none}
+  .acao button{width:100%}
+  .topo .marca{visibility:hidden;padding:10px 0;border:0;margin-bottom:30px}
+  .topo{text-align:left}
+  .topo h1{font-size:38px}
+  .topo p{margin:0}
+  .topo ul{justify-content:flex-start}
+  html{scroll-padding-top:28px}
+  .ops label{min-height:48px}
+}
+</style>
+<div class="trilho">
+  <div class="w">
+    <div class="logo">FX HUB <span>CREATIVE</span></div>
+    <nav aria-label="Paradas do caminho">
+      <a href="#p1"><b>01</b>Partida</a>
+      <a href="#p2"><b>02</b>Site</a>
+      <a href="#p3"><b>03</b>WhatsApp</a>
+      <a href="#p4"><b>04</b>Primeira aula</a>
+      <a href="#p5"><b>05</b>Lançamento</a>
+      <a href="#p6"><b>06</b>Retenção</a>
+      <a href="#bastidor">Operação</a>
+      <a href="#dez">Ocupação</a>
+      <a href="#envio">Enviar</a>
+    </nav>
+    <div class="prog"><div class="conta" id="conta"></div><div class="barra"><i id="barra"></i></div></div>
+    <div class="acao"><span id="conta2" aria-live="polite"></span><button type="button" id="prox">Próxima pergunta</button></div>
+  </div>
+</div>
+
+<style>
+.sabe{padding:44px 0 12px}
+.sabe h2{font-size:20px;font-weight:700}
+.sabe p{margin-top:8px;color:var(--mudo);font-size:15px}
+.sabe dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:20px 0 0}
+.sabe dl div{background:var(--cartao);border:1px solid var(--borda);border-radius:8px;padding:14px 16px}
+.sabe dt{font:600 11px/1.2 var(--display);letter-spacing:.18em;text-transform:uppercase;color:var(--laranja)}
+.sabe dd{margin:8px 0 0;font:600 17px/1.25 var(--display);color:var(--branco);font-variant-numeric:tabular-nums}
+.sabe dd small{display:block;font:400 13.5px/1.45 var(--corpo);color:var(--mudo);margin-top:4px}
+</style>
+<section class="sabe">
+  <div class="w">
+    <h2>Informações que já temos</h2>
+    <p>Dados do guia de marca e da tabela de planos. Se algo mudou, há um campo para corrigir no final.</p>
+    <dl>
+      <div><dt>Turma</dt><dd>Até 10 pessoas<small>Cycling 2 vezes por semana. Funcional fight e Moov Sculpt previstos para janeiro.</small></dd></div>
+      <div><dt>Fit 8</dt><dd>R$ 39,90 por aula<small>8 créditos, 45 dias. Total R$ 319,20.</small></dd></div>
+      <div><dt>Fit 12</dt><dd>R$ 35,90 por aula<small>12 créditos, 60 dias. 2x de R$ 215,40.</small></dd></div>
+      <div><dt>Full</dt><dd>R$ 30,40 por aula<small>24 créditos, 90 dias. 3x de R$ 243,20.</small></dd></div>
+      <div><dt>Experiência</dt><dd>R$ 39,90<small>1 aula, 7 dias, para CPF novo.</small></dd></div>
+      <div><dt>Aula avulsa</dt><dd>R$ 49,90<small>1 aula, 7 dias.</small></dd></div>
+    </dl>
+  </div>
+</section>
+
+<style>
+.parada{padding:52px 0 8px}
+.parada header{margin-bottom:22px;padding-bottom:22px;border-bottom:1px solid var(--borda)}
+.parada .num{font:600 11px/1 var(--display);letter-spacing:.24em;color:var(--laranja);margin-bottom:12px}
+.parada h2{font-size:24px;font-weight:700}
+.parada header p{color:var(--mudo);margin-top:8px;font-size:15px}
+.q{padding:18px 0}
+.q h3{font:600 15.5px/1.45 var(--corpo);color:var(--branco);margin-bottom:2px}
+.q .dica{font-size:13.5px;color:var(--mudo)}
+.ops{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:8px;margin-top:12px}
+.ops label{position:relative;display:flex;align-items:center;gap:12px;min-height:50px;padding:10px 14px;border:1px solid var(--borda);border-radius:8px;font-size:14.5px;color:var(--texto);cursor:pointer;background:var(--cartao);transition:background .12s,border-color .12s}
+.ops label::before{content:"";flex:none;width:18px;height:18px;border-radius:50%;border:1.5px solid #3a3a3a}
+.ops label:hover{border-color:#333}
+.ops input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.ops label:has(:checked){background:var(--tinta);border-color:var(--laranja);color:var(--branco)}
+.ops label:has(:checked)::before{border-color:var(--laranja);background:var(--laranja) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.3l2.6 2.6L13 6.4' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px}
+.ops label:has(:focus-visible){outline:2px solid var(--laranja);outline-offset:2px}
+.q input[type=text],.q textarea,.livre textarea{display:block;width:100%;margin-top:12px;padding:13px 14px;border:1px solid var(--borda2);border-radius:8px;font:inherit;font-size:16px;color:var(--branco);background:var(--cartao)}
+.q input::placeholder,.q textarea::placeholder{color:#5c5c5c}
+.q textarea,.livre textarea{min-height:88px;resize:vertical}
+.q input[type=text]:focus,.q textarea:focus{border-color:var(--laranja);outline:none}
+.porque{margin:14px 0 36px;padding:16px 18px;background:var(--cartao);border:1px solid var(--borda);border-left:3px solid var(--laranja);border-radius:8px;font-size:14.5px;color:var(--texto)}
+.porque b{display:block;font:600 11px/1 var(--display);letter-spacing:.2em;color:var(--laranja);margin-bottom:9px}
+</style>
+
+<main>
+<section class="parada" id="p1" data-nome="01 Ponto de partida">
+  <div class="w">
+    <header><div class="num">PARADA 01</div><h2>Ponto de partida</h2><p>A base atual de alunas e de contatos.</p></header>
+
+    <div class="q"><h3>Quantas alunas ativas o Energy Moov tem hoje?</h3><p class="dica">Ativa é quem tem crédito valendo.</p>
+      <div class="ops">
+        <label><input type="radio" name="n1" id="n1a">Menos de 10</label>
+        <label><input type="radio" name="n1" id="n1b">De 10 a 20</label>
+        <label><input type="radio" name="n1" id="n1c">De 21 a 40</label>
+        <label><input type="radio" name="n1" id="n1d">Mais de 40</label>
+        <label><input type="radio" name="n1" id="n1e">Preciso conferir</label>
+      </div>
+    </div>
+
+    <div class="q"><h3>De onde essas alunas vieram?</h3><p class="dica">Pode marcar mais de um.</p>
+      <div class="ops">
+        <label><input type="checkbox" id="n2a">Já treinavam no Moov</label>
+        <label><input type="checkbox" id="n2b">Indicação de outra aluna</label>
+        <label><input type="checkbox" id="n2c">Instagram</label>
+        <label><input type="checkbox" id="n2d">Vieram num evento e ficaram</label>
+      </div>
+      <input type="text" id="n2o" placeholder="Outro? Descreva aqui" aria-label="Outra origem das alunas">
+    </div>
+
+    <div class="q"><h3>Você tem o contato de quem já fez aula e não continuou?</h3>
+      <div class="ops">
+        <label><input type="radio" name="n3" id="n3a">Sim, organizado</label>
+        <label><input type="radio" name="n3" id="n3b">Está espalhado nas conversas</label>
+        <label><input type="radio" name="n3" id="n3c">Não tenho</label>
+      </div>
+    </div>
+
+    <div class="q"><h3>É possível convidar quem treina no Moov e nunca fez uma aula coletiva?</h3><p class="dica">Pode marcar mais de um caminho.</p>
+      <div class="ops">
+        <label><input type="checkbox" id="n4a">Pelos professores do Moov</label>
+        <label><input type="checkbox" id="n4b">Por grupo ou lista de WhatsApp</label>
+        <label><input type="checkbox" id="n4c">Com material dentro do Moov</label>
+        <label><input type="checkbox" id="n4d">Prefiro não misturar as bases</label>
+      </div>
+    </div>
+
+    <p class="porque"><b>COMO USAMOS ESTAS RESPOSTAS</b>Antes de investir em anúncios, o trabalho começa por quem já conhece o Moov. É o público mais próximo de ocupar os primeiros lugares do lançamento.</p>
+  </div>
+</section>
+
+<section class="parada" id="p2" data-nome="02 Site">
+  <div class="w">
+    <header><div class="num">PARADA 02</div><h2>Site de agendamento</h2><p>A plataforma onde a pessoa compra, agenda e cancela sem depender de atendimento.</p></header>
+
+    <div class="q"><h3>Em que fase o site está?</h3>
+      <div class="ops">
+        <label><input type="radio" name="m1" id="m1a">Apenas a ideia</label>
+        <label><input type="radio" name="m1" id="m1b">Escolhendo a ferramenta</label>
+        <label><input type="radio" name="m1" id="m1c">Em construção</label>
+        <label><input type="radio" name="m1" id="m1d">Pronto ou quase</label>
+      </div>
+    </div>
+
+    <div class="q"><h3>Quem está cuidando dele?</h3>
+      <div class="ops">
+        <label><input type="radio" name="m2" id="m2a">Eu mesma</label>
+        <label><input type="radio" name="m2" id="m2b">Um desenvolvedor</label>
+        <label><input type="radio" name="m2" id="m2c">Uma plataforma pronta de agendamento</label>
+        <label><input type="radio" name="m2" id="m2d">Ninguém ainda, gostaria de uma indicação da FX</label>
+      </div>
+      <input type="text" id="m2o" placeholder="Nome da ferramenta ou de quem está fazendo" aria-label="Ferramenta ou responsável pelo site">
+    </div>
+
+    <div class="q"><h3>O que a pessoa precisa conseguir fazer sozinha desde o primeiro dia?</h3><p class="dica">Marque só o indispensável. O resto pode entrar depois.</p>
+      <div class="ops">
+        <label><input type="checkbox" id="m3a">Comprar a Experiência</label>
+        <label><input type="checkbox" id="m3b">Comprar o plano</label>
+        <label><input type="checkbox" id="m3c">Marcar a aula</label>
+        <label><input type="checkbox" id="m3d">Cancelar e receber o crédito de volta</label>
+        <label><input type="checkbox" id="m3e">Entrar na fila de espera</label>
+        <label><input type="checkbox" id="m3f">Reservar um evento</label>
+      </div>
+    </div>
+
+    <div class="q"><h3>Como você quer receber os pagamentos?</h3><p class="dica">Pode marcar mais de um.</p>
+      <div class="ops">
+        <label><input type="checkbox" id="m4a">Pix</label>
+        <label><input type="checkbox" id="m4b">Cartão parcelado</label>
+        <label><input type="checkbox" id="m4c">Cobrança automática no cartão</label>
+      </div>
+    </div>
+
+    <div class="q"><h3>Quando você imagina o site no ar?</h3>
+      <div class="ops">
+        <label><input type="radio" name="m5" id="m5a">Antes do lançamento de janeiro</label>
+        <label><input type="radio" name="m5" id="m5b">Junto com o lançamento</label>
+        <label><input type="radio" name="m5" id="m5c">Depois, sem pressa</label>
+        <label><input type="radio" name="m5" id="m5d">Não sei ainda</label>
+      </div>
+    </div>
+
+    <div class="q"><h3>Enquanto o site não fica pronto, como a pessoa marca e paga?</h3>
+      <div class="ops">
+        <label><input type="radio" name="m6" id="m6a">Comigo, pelo WhatsApp</label>
+        <label><input type="radio" name="m6" id="m6b">Com a recepção do Moov</label>
+        <label><input type="radio" name="m6" id="m6c">Num sistema que já existe</label>
+      </div>
+    </div>
+
+    <p class="porque"><b>COMO USAMOS ESTAS RESPOSTAS</b>Com o site vendendo e agendando, o conteúdo e os anúncios apontam direto para ele. Se houver atraso, definimos um caminho provisório para o lançamento.</p>
+  </div>
+</section>
+
+<section class="parada" id="p3" data-nome="03 WhatsApp">
+  <div class="w">
+    <header><div class="num">PARADA 03</div><h2>WhatsApp de atendimento</h2><p>O número de apoio ao site, para quem quer falar com alguém antes de decidir.</p></header>
+
+    <div class="q"><h3>Esse número já existe?</h3>
+      <div class="ops">
+        <label><input type="radio" name="w1" id="w1a">Sim, Business e só do Energy Moov</label>
+        <label><input type="radio" name="w1" id="w1b">Hoje é o mesmo do Moov</label>
+        <label><input type="radio" name="w1" id="w1c">Hoje é o meu pessoal</label>
+        <label><input type="radio" name="w1" id="w1d">Vou criar</label>
+      </div>
+    </div>
+
+    <div class="q"><h3>Que tipo de conversa você quer nesse número?</h3><p class="dica">Pode marcar mais de um.</p>
+      <div class="ops">
+        <label><input type="checkbox" id="w2a">Dúvida antes de comprar</label>
+        <label><input type="checkbox" id="w2b">Ajuda para usar o site</label>
+        <label><input type="checkbox" id="w2c">Pedido de evento</label>
+        <label><input type="checkbox" id="w2d">Problema com aula ou crédito</label>
+      </div>
+    </div>
+
+    <div class="q"><h3>Em quanto tempo você gostaria que a pessoa recebesse resposta?</h3>
+      <div class="ops">
+        <label><input type="radio" name="w3" id="w3a">Em minutos</label>
+        <label><input type="radio" name="w3" id="w3b">Em até 1 hora</label>
+        <label><input type="radio" name="w3" id="w3c">No mesmo dia</label>
+      </div>
+    </div>
+
+    <div class="q"><h3>Quais perguntas já chegam hoje, no direct ou no WhatsApp?</h3>
+      <textarea id="w4" placeholder="Ex.: precisa ter experiência? tem horário de manhã? posso levar uma amiga?" aria-label="Perguntas que já chegam"></textarea>
+    </div>
+
+    <div class="q"><h3>Como você responde hoje quando perguntam o valor?</h3><p class="dica">Escreva como costuma responder. Se preferir, envie um print depois.</p>
+      <textarea id="w5" aria-label="Como responde quanto custa"></textarea>
+    </div>
+
+    <div class="q"><h3>Quando a pessoa recebe a resposta e não retorna, deve haver um novo contato?</h3>
+      <div class="ops">
+        <label><input type="radio" name="w6" id="w6a">Sim, sempre</label>
+        <label><input type="radio" name="w6" id="w6b">Só quem mostrou interesse de verdade</label>
+        <label><input type="radio" name="w6" id="w6c">Prefiro não insistir</label>
+      </div>
+    </div>
+
+    <p class="porque"><b>COMO USAMOS ESTAS RESPOSTAS</b>Elas viram o roteiro de atendimento: respostas prontas no tom de voz do Energy Moov e a regra de quando e como retomar o contato.</p>
+  </div>
+</section>
+
+<section class="parada" id="p4" data-nome="04 Primeira aula">
+  <div class="w">
+    <header><div class="num">PARADA 04</div><h2>Primeira aula</h2><p>Como a Experiência Energy Moov leva ao plano.</p></header>
+
+    <div class="q"><h3>Quem recebe a pessoa nova quando ela chega?</h3>
+      <input type="text" id="x1" placeholder="Ex.: o professor, eu" aria-label="Quem recebe a pessoa nova">
+    </div>
+
+    <div class="q"><h3>Depois da aula, como deve acontecer o convite para o plano?</h3>
+      <div class="ops">
+        <label><input type="radio" name="x2" id="x2a">O professor fala ali mesmo</label>
+        <label><input type="radio" name="x2" id="x2b">Uma mensagem no mesmo dia</label>
+        <label><input type="radio" name="x2" id="x2c">O site manda sozinho</label>
+        <label><input type="radio" name="x2" id="x2d">Ainda não definido</label>
+      </div>
+    </div>
+
+    <div class="q"><h3>Quem fez a Experiência e fecha plano ganha alguma condição?</h3><p class="dica">Por exemplo, abater os R$ 39,90 da Experiência no valor do plano.</p>
+      <div class="ops">
+        <label><input type="radio" name="x3" id="x3a">Sim, quero ter</label>
+        <label><input type="radio" name="x3" id="x3b">Talvez, quero avaliar opções</label>
+        <label><input type="radio" name="x3" id="x3c">Prefiro não mexer em preço</label>
+      </div>
+    </div>
+
+    <div class="q"><h3>Aluna do Moov tem condição diferente no Energy Moov?</h3>
+      <div class="ops">
+        <label><input type="radio" name="x4" id="x4a">Sim</label>
+        <label><input type="radio" name="x4" id="x4b">Não</label>
+        <label><input type="radio" name="x4" id="x4c">Ainda vamos definir</label>
+      </div>
+    </div>
+
+    <div class="q"><h3>Quais devem ser as principais objeções na hora de fechar o plano?</h3><p class="dica">Pode marcar mais de um.</p>
+      <div class="ops">
+        <label><input type="checkbox" id="x5a">Preço</label>
+        <label><input type="checkbox" id="x5b">Horário não encaixa</label>
+        <label><input type="checkbox" id="x5c">Medo de não usar os créditos no prazo</label>
+        <label><input type="checkbox" id="x5d">Já paga o Moov ou outra academia</label>
+        <label><input type="checkbox" id="x5e">Receio de não acompanhar a aula</label>
+        <label><input type="checkbox" id="x5f">Quer vir com uma amiga</label>
+      </div>
+    </div>
+
+    <p class="porque"><b>COMO USAMOS ESTAS RESPOSTAS</b>Definimos o antes, o durante e o depois da primeira aula, para que toda pessoa saia com um convite claro para voltar.</p>
+  </div>
+</section>
+
+<section class="parada" id="p5" data-nome="05 Lançamento">
+  <div class="w">
+    <header><div class="num">PARADA 05</div><h2>Lançamento</h2><p>A nova fase da marca, prevista para janeiro.</p></header>
+
+    <div class="q"><h3>O encontro de lançamento já tem data?</h3>
+      <div class="ops">
+        <label><input type="radio" name="l1" id="l1a">Sim</label>
+        <label><input type="radio" name="l1" id="l1b">Ainda não</label>
+      </div>
+      <input type="text" id="l1o" placeholder="Se já tem, qual é a data?" aria-label="Data do encontro de lançamento">
+    </div>
+
+    <div class="q"><h3>Você quer uma condição especial de lançamento?</h3>
+      <div class="ops">
+        <label><input type="radio" name="l2" id="l2a">Sim, para quem entrar primeiro</label>
+        <label><input type="radio" name="l2" id="l2b">Talvez, quero avaliar opções</label>
+        <label><input type="radio" name="l2" id="l2c">Não, preço cheio desde o início</label>
+      </div>
+    </div>
+
+    <div class="q"><h3>Quantas alunas ativas representariam um bom resultado para o lançamento?</h3>
+      <input type="text" id="l3" placeholder="Um número, mesmo aproximado" aria-label="Meta de alunas ativas">
+    </div>
+
+    <div class="q"><h3>Nos eventos de aniversário, você fica com o contato dos convidados?</h3>
+      <div class="ops">
+        <label><input type="radio" name="l4" id="l4a">Sim, de todos</label>
+        <label><input type="radio" name="l4" id="l4b">Só de quem organiza</label>
+        <label><input type="radio" name="l4" id="l4c">Não</label>
+      </div>
+    </div>
+
+    <div class="q"><h3>Os convidados devem sair do evento com um convite para a Experiência?</h3>
+      <div class="ops">
+        <label><input type="radio" name="l5" id="l5a">Sim</label>
+        <label><input type="radio" name="l5" id="l5b">Não quero misturar</label>
+      </div>
+    </div>
+
+    <p class="porque"><b>COMO USAMOS ESTAS RESPOSTAS</b>Definimos a meta do lançamento em lugares ocupados e tratamos cada evento como porta de entrada para novas alunas.</p>
+  </div>
+</section>
+
+<section class="parada" id="p6" data-nome="06 Retenção">
+  <div class="w">
+    <header><div class="num">PARADA 06</div><h2>Retenção</h2><p>Como acompanhar quem já é aluna.</p></header>
+
+    <div class="q"><h3>Quando os créditos de alguém estiverem acabando, quem avisa?</h3>
+      <div class="ops">
+        <label><input type="radio" name="k1" id="k1a">O site avisa sozinho</label>
+        <label><input type="radio" name="k1" id="k1b">Alguém manda mensagem</label>
+        <label><input type="radio" name="k1" id="k1c">Ainda não definido</label>
+      </div>
+    </div>
+
+    <div class="q"><h3>Quando abre um lugar em turma lotada, como a fila de espera é avisada?</h3>
+      <div class="ops">
+        <label><input type="radio" name="k2" id="k2a">O site avisa sozinho</label>
+        <label><input type="radio" name="k2" id="k2b">Alguém manda mensagem</label>
+        <label><input type="radio" name="k2" id="k2c">Ainda não definido</label>
+      </div>
+    </div>
+
+    <div class="q"><h3>A regra de cancelamento de aula já está fechada?</h3><p class="dica">No guia ela aparecia como "em definição". Se já tem, descreva abaixo.</p>
+      <div class="ops">
+        <label><input type="radio" name="k3" id="k3a">Já está fechada</label>
+        <label><input type="radio" name="k3" id="k3b">Ainda em definição</label>
+      </div>
+      <input type="text" id="k3o" placeholder="Ex.: cancela até X horas antes e o crédito volta" aria-label="Regra de cancelamento">
+    </div>
+
+    <div class="q"><h3>Quando uma aluna deixa de frequentar, deve haver contato?</h3>
+      <div class="ops">
+        <label><input type="radio" name="k4" id="k4a">Sim, e pergunte o motivo</label>
+        <label><input type="radio" name="k4" id="k4b">Só um convite leve para voltar</label>
+        <label><input type="radio" name="k4" id="k4c">Não</label>
+      </div>
+    </div>
+
+    <div class="q"><h3>Existe benefício para quem indica uma amiga?</h3>
+      <div class="ops">
+        <label><input type="radio" name="k5" id="k5a">Sim, já existe</label>
+        <label><input type="radio" name="k5" id="k5b">Não, mas quero criar</label>
+        <label><input type="radio" name="k5" id="k5c">Não é prioridade</label>
+      </div>
+    </div>
+
+    <p class="porque"><b>COMO USAMOS ESTAS RESPOSTAS</b>Estruturamos o acompanhamento: aviso de créditos a vencer, aviso de vaga para a fila de espera e convite de retorno.</p>
+  </div>
+</section>
+
+<section class="parada" id="bastidor" data-nome="Operação">
+  <div class="w">
+    <header><div class="num">EXTRA</div><h2>Operação</h2><p>Responsáveis e rotina do dia a dia.</p></header>
+
+    <div class="q"><h3>O que você quer que continue com a recepção do Moov?</h3>
+      <div class="ops">
+        <label><input type="radio" name="g1" id="g1a">Nada, tudo vai para o site</label>
+        <label><input type="radio" name="g1" id="g1b">Só receber quem chega</label>
+        <label><input type="radio" name="g1" id="g1c">Ainda ajudam em marcação ou pagamento</label>
+      </div>
+    </div>
+
+    <div class="q"><h3>Do seu lado, quem acompanha o comercial com a FX no dia a dia?</h3>
+      <input type="text" id="g2" placeholder="Nome e função" aria-label="Quem acompanha o comercial">
+    </div>
+
+    <div class="q"><h3>Onde fica hoje o contato de quem perguntou e não fechou?</h3>
+      <div class="ops">
+        <label><input type="radio" name="g3" id="g3a">Só na conversa</label>
+        <label><input type="radio" name="g3" id="g3b">Numa planilha</label>
+        <label><input type="radio" name="g3" id="g3c">Num sistema</label>
+        <label><input type="radio" name="g3" id="g3d">Em lugar nenhum</label>
+      </div>
+    </div>
+
+    <p class="porque"><b>COMO USAMOS ESTAS RESPOSTAS</b>Definimos quem é responsável por cada etapa, para que o site resolva o operacional e nenhum contato fique sem resposta.</p>
+  </div>
+</section>
+
+<style>
+.dez-sec{padding:52px 0;margin-top:24px;border-top:1px solid var(--borda);border-bottom:1px solid var(--borda);background:#0e0e0e}
+.dez-sec h2{font-size:24px;font-weight:700}
+.dez-sec>.w>p{color:var(--mudo);margin-top:8px;font-size:15px}
+.campos{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:26px}
+.campos label{display:flex;flex-direction:column;gap:8px;font-size:14.5px;font-weight:600;color:var(--branco);justify-content:space-between}
+.campos small{color:var(--mudo);font-weight:400;font-size:13px}
+.campos input{width:100%;padding:12px 14px;border-radius:8px;border:1px solid var(--borda2);background:var(--cartao);color:var(--branco);font:600 22px/1 var(--display);font-variant-numeric:tabular-nums}
+.campos input:focus{border-color:var(--laranja);outline:none}
+.vagas{display:flex;gap:6px;margin:34px 0 10px;height:52px}
+.vagas i{flex:1;max-width:32px;transform:skewX(-24deg);background:var(--borda2);border-radius:2px}
+.vagas i.oc{background:var(--branco)}
+.vagas i.li{background:var(--laranja)}
+.legenda{font-size:13px;color:var(--mudo)}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-top:24px}
+.res div{background:var(--cartao);border:1px solid var(--borda);border-radius:8px;padding:16px}
+.res b{display:block;font:700 32px/1 var(--display);font-variant-numeric:tabular-nums;color:var(--laranja);min-height:32px}
+.res span{display:block;font-size:13.5px;color:var(--mudo);margin-top:8px}
+.frase{margin-top:22px;font:600 17px/1.45 var(--corpo);color:var(--branco);min-height:1.45em}
+.dez-sec .q{margin-top:22px;padding-bottom:0}
+</style>
+<section class="dez-sec" id="dez" data-nome="Ocupação">
+  <div class="w">
+    <h2>Ocupação das turmas</h2>
+    <p>Informe os números, mesmo aproximados, para calcular os lugares disponíveis por semana.</p>
+    <div class="campos">
+      <label>Turmas por semana hoje <small>Preenchido com 2, conforme o guia. Ajuste se mudou.</small><input type="number" id="cT" min="0" max="60" value="2" inputmode="numeric"></label>
+      <label>Lugares ocupados por turma, em média <small>De 0 a 10.</small><input type="number" id="cO" min="0" max="10" inputmode="numeric" placeholder="?"></label>
+      <label>Turmas por semana em janeiro <small>Com funcional fight e Moov Sculpt. Pode ser estimativa.</small><input type="number" id="cJ" min="0" max="60" inputmode="numeric" placeholder="?"></label>
+    </div>
+    <div class="vagas" id="vagas" role="img" aria-label="Dez faixas, uma por lugar da turma"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <p class="legenda">Uma faixa por lugar. Branca: ocupada. Laranja: livre.</p>
+    <div class="res">
+      <div><b id="rTot"></b><span>lugares por semana hoje</span></div>
+      <div><b id="rLiv"></b><span>ficam livres por semana</span></div>
+      <div><b id="rJan"></b><span>lugares por semana em janeiro</span></div>
+    </div>
+    <p class="frase" id="frase" aria-live="polite"></p>
+    <div class="q"><h3>Qual turma ou horário você mais quer encher primeiro?</h3>
+      <input type="text" id="cP" aria-label="Turma ou horário prioritário">
+    </div>
+  </div>
+</section>
+
+<style>
+.envio{padding:52px 0 72px}
+.envio h2{font-size:24px;font-weight:700}
+.envio>.w>p{color:var(--mudo);margin-top:8px;font-size:15px}
+.sep{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:8px}
+.sep label{display:flex;gap:12px;align-items:flex-start;padding:13px 14px;border:1px solid var(--borda);border-radius:8px;cursor:pointer;background:var(--cartao);font-size:14.5px}
+.sep input{width:18px;height:18px;margin:3px 0 0;accent-color:var(--laranja);flex:none}
+.sep label:has(:checked){border-color:var(--laranja);background:var(--tinta);color:var(--branco)}
+.livre{margin-top:26px}
+.livre h3{font:600 15.5px/1.45 var(--corpo)}
+.volta{margin-top:36px;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}
+.volta div{border:1px solid var(--borda);border-top:2px solid var(--laranja);border-radius:8px;padding:14px 16px;background:var(--cartao)}
+.volta b{font:600 16px/1.2 var(--display);color:var(--branco);display:block;margin-bottom:6px}
+.volta span{font-size:13.5px;color:var(--mudo)}
+.acoes{margin-top:36px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:8px;font:700 15px/1 var(--display);letter-spacing:.04em;text-decoration:none;cursor:pointer;border:1px solid var(--borda2)}
+.btn.pri{background:var(--laranja);color:#0A0A0A;border-color:var(--laranja);flex:1 1 240px}
+.btn.pri:hover{background:#ff5f2a}
+.btn.sec{background:transparent;color:var(--branco)}
+.btn.sec:hover{border-color:#444}
+.status{font-size:13.5px;color:var(--mudo);margin-top:14px;min-height:1.5em}
+details{margin-top:22px;border:1px solid var(--borda);border-radius:8px;padding:12px 16px;background:var(--cartao)}
+summary{cursor:pointer;font-weight:600;font-size:14.5px}
+pre{white-space:pre-wrap;word-break:break-word;font:400 13.5px/1.55 var(--corpo);color:var(--texto);margin:12px 0 0;max-height:320px;overflow:auto}
+footer{border-top:1px solid var(--borda);color:var(--mudo);font-size:13px;padding:22px 0;text-align:center}
+footer b{color:var(--branco);font-family:var(--display);letter-spacing:.2em;font-size:12px}
+</style>
+<section class="envio" id="envio" data-nome="Para separar">
+  <div class="w">
+    <h2>Materiais para enviar</h2>
+    <p>Marque o que você consegue enviar. Os materiais seguem na mesma conversa do WhatsApp, depois das respostas. Nomes e telefones podem ser cobertos nos prints.</p>
+    <ul class="sep q">
+      <li><label><input type="checkbox" id="s1"><span>Prints de conversas com interessadas, se houver</span></label></li>
+      <li><label><input type="checkbox" id="s2"><span>Um site ou aplicativo de studio que você gosta de usar, como referência</span></label></li>
+      <li><label><input type="checkbox" id="s3"><span>O texto que você usa hoje para apresentar os planos</span></label></li>
+      <li><label><input type="checkbox" id="s4"><span>O link ou rascunho do site, se já existir</span></label></li>
+      <li><label><input type="checkbox" id="s5"><span>A lista de quem já fez aula no Energy Moov, mesmo incompleta</span></label></li>
+    </ul>
+
+    <div class="livre q">
+      <h3>Algo mudou nos planos ou há alguma informação a acrescentar?</h3>
+      <textarea id="z1" aria-label="Correções e observações"></textarea>
+    </div>
+
+    <div class="volta">
+      <div><b>Atendimento</b><span>Roteiro e mensagens prontas, na voz do Energy Moov.</span></div>
+      <div><b>Abordagem</b><span>O passo a passo da Experiência até o plano.</span></div>
+      <div><b>Acompanhamento</b><span>O controle dos contatos e a rotina de retorno.</span></div>
+    </div>
+
+    <div class="acoes">
+      <a class="btn pri" id="wa" href="https://wa.me/5579936183448" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
+      <button class="btn sec" id="copiar" type="button">Copiar respostas</button>
+    </div>
+    <p class="status" id="status" aria-live="polite">O botão abre o WhatsApp da FX (79 93618-3448) com as respostas já escritas. É só tocar em enviar por lá.</p>
+    <details><summary>Ver o que será enviado</summary><pre id="previa"></pre></details>
+  </div>
+</section>
+</main>
+
+<footer><div class="w"><b>FX HUB CREATIVE</b> · Movimento que conecta.</div></footer>
+
+<script>
+(function(){
+  var KEY='fx-onboarding-comercial-energymoov-v2';
+  var $=function(i){return document.getElementById(i)};
+  var campos=[].slice.call(document.querySelectorAll('input,textarea')).filter(function(e){return e.id});
+  var marca=function(e){return e.type==='checkbox'||e.type==='radio'};
+
+  // restaura o que ficou salvo neste aparelho
+  var salvo={};
+  try{salvo=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
+  campos.forEach(function(e){
+    if(!(e.id in salvo))return;
+    if(marca(e))e.checked=!!salvo[e.id];else e.value=salvo[e.id];
+  });
+  function salvar(){
+    var d={};
+    campos.forEach(function(e){d[e.id]=marca(e)?e.checked:e.value});
+    try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}
+  }
+
+  function resposta(q){
+    var partes=[];
+    q.querySelectorAll('input:checked').forEach(function(i){
+      partes.push((i.closest('label').textContent||'').trim());
+    });
+    q.querySelectorAll('input[type=text],textarea').forEach(function(i){
+      var v=i.value.trim();if(v)partes.push(v);
+    });
+    return partes;
+  }
+
+  function numero(id,max){
+    var v=$(id).value.trim();if(v==='')return null;
+    var n=Math.round(Number(v));if(isNaN(n))return null;
+    return Math.max(0,Math.min(max,n));
+  }
+
+  function conta(){
+    var t=numero('cT',60),o=numero('cO',10),j=numero('cJ',60);
+    $('rTot').textContent=t===null?'':t*10;
+    $('rLiv').textContent=(t===null||o===null)?'':t*(10-o);
+    $('rJan').textContent=j===null?'':j*10;
+    [].forEach.call($('vagas').children,function(el,i){
+      el.className=o===null?'':(i<o?'oc':'li');
+    });
+    var f='';
+    if(t!==null&&o!==null){
+      var l=t*(10-o);
+      f=l===0?'Turmas cheias. O trabalho agora é fila de espera e abrir novos horários.'
+        :'Hoje '+(l===1?'sobra 1 lugar':'sobram '+l+' lugares')+' por semana. Este é o número que a estrutura comercial precisa ocupar.';
+      if(j!==null&&j>t)f+=' Em janeiro entram mais '+((j-t)*10)+' lugares por semana para ocupar.';
+    }else f='Preencha as turmas e a ocupação média para ver a conta.';
+    $('frase').textContent=f;
+    return {t:t,o:o,j:j};
+  }
+
+  function montar(){
+    var linhas=['*Onboarding comercial · Energy Moov*'];
+    var feitas=0,total=0;
+    document.querySelectorAll('[data-nome]').forEach(function(sec){
+      var bloco=[],ok=0,qs=sec.querySelectorAll('.q');
+      qs.forEach(function(q){
+        var h=q.querySelector('h3');
+        var r=resposta(q);
+        var eLista=q.classList.contains('sep');
+        if(!eLista){total++;if(r.length){ok++;feitas++}}
+        if(r.length)bloco.push(eLista?'• '+r.join('\n• '):'• '+h.textContent.trim()+'\n  '+r.join(' | '));
+      });
+      if(sec.id==='dez'){
+        var c=conta();
+        if(c.t!==null)bloco.unshift('• Turmas por semana hoje: '+c.t);
+        if(c.o!==null)bloco.splice(1,0,'• Ocupação média: '+c.o+' de 10');
+        if(c.j!==null)bloco.splice(2,0,'• Turmas por semana em janeiro: '+c.j);
+      }
+      var link=document.querySelector('.trilho a[href="#'+sec.id+'"]');
+      if(link&&sec.id!=='envio')link.classList.toggle('ok',qs.length>0&&ok===qs.length);
+      if(bloco.length){linhas.push('','*'+sec.dataset.nome+'*');linhas=linhas.concat(bloco)}
+    });
+    $('conta').textContent=feitas+' DE '+total;
+    $('conta2').textContent=feitas+' de '+total+' respondidas';
+    $('barra').style.width=(total?Math.round(feitas/total*100):0)+'%';
+    $('prox').textContent=feitas===total?'Revisar e enviar':'Próxima pergunta';
+    var texto=linhas.join('\n');
+    $('previa').textContent=feitas?texto:'Nada respondido ainda.';
+    $('wa').href='https://wa.me/5579936183448?text='+encodeURIComponent(texto);
+    return texto;
+  }
+
+  function tudo(){salvar();montar()}
+  document.addEventListener('input',tudo);
+  document.addEventListener('change',tudo);
+
+  $('copiar').addEventListener('click',function(){
+    var texto=montar(),st=$('status');
+    var deu=function(){st.textContent='Respostas copiadas. Cole na conversa com a FX no WhatsApp (79 93618-3448).'};
+    var falhou=function(){st.textContent='Não deu para copiar por aqui. Abra "Ver o que será enviado", selecione o texto e copie.'};
+    try{navigator.clipboard.writeText(texto).then(deu,falhou)}catch(e){falhou()}
+  });
+
+  // leva à primeira pergunta ainda sem resposta
+  $('prox').addEventListener('click',function(){
+    var alvo=null;
+    document.querySelectorAll('.q').forEach(function(q){
+      if(!alvo&&!q.classList.contains('sep')&&!resposta(q).length)alvo=q;
+    });
+    if(!alvo){$('envio').scrollIntoView({block:'start'});return}
+    alvo.scrollIntoView({block:'center'});
+    alvo.classList.remove('foco');void alvo.offsetWidth;alvo.classList.add('foco');
+  });
+
+  // marca no menu a seção que está na tela
+  var links=[].slice.call(document.querySelectorAll('.trilho a'));
+  var secs=links.map(function(a){return $(a.getAttribute('href').slice(1))});
+  var nav=document.querySelector('.trilho nav'),atual=-1,pend=false;
+  function onde(){
+    pend=false;
+    var lim=window.innerHeight*0.4,i=-1;
+    secs.forEach(function(s,k){if(s&&s.getBoundingClientRect().top<=lim)i=k});
+    if(i===atual)return;atual=i;
+    links.forEach(function(a,k){a.classList.toggle('at',k===i)});
+    if(i>=0&&nav.scrollWidth>nav.clientWidth){
+      var a=links[i];
+      nav.scrollTo({left:a.offsetLeft-nav.offsetLeft-(nav.clientWidth-a.offsetWidth)/2,behavior:'smooth'});
+    }
+  }
+  addEventListener('scroll',function(){if(!pend){pend=true;requestAnimationFrame(onde)}},{passive:true});
+  addEventListener('resize',onde);
+
+  montar();onde();
+})();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
